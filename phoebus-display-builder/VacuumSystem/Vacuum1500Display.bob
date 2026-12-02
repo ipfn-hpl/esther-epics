@@ -244,7 +244,7 @@
       </point>
     </points>
     <line_color>
-      <color red="0" green="0" blue="0">
+      <color red="0" green="204" blue="0">
       </color>
     </line_color>
   </widget>
@@ -278,6 +278,23 @@
       <color red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="OK" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>${unit}:${node}:EdaCtValve:S</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="embedded" version="2.0.0">
     <name>CT_TestGasMFC</name>
@@ -312,6 +329,23 @@
       <color red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>${unit}:${node}:EdaCtValve:S</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="group" version="3.0.0">
     <name>CT_DryPump</name>
@@ -351,20 +385,112 @@
         </color>
       </border_color>
     </widget>
-    <widget type="symbol" version="2.0.0">
+    <widget type="group" version="3.0.0">
       <name>PID_CT_DryPump</name>
-      <pv_name>${unit}:${node}:DryPumpCT:S</pv_name>
-      <symbols>
-        <symbol>../images/pump_off.svg</symbol>
-        <symbol>../images/pump_on.svg</symbol>
-      </symbols>
-      <x>132</x>
+      <x>145</x>
       <y>21</y>
-      <width>96</width>
-      <height>71</height>
-      <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
+      <width>70</width>
+      <height>70</height>
+      <style>3</style>
+      <transparent>true</transparent>
+      <widget type="ellipse" version="2.0.0">
+        <name>Ellipse_3</name>
+        <width>70</width>
+        <height>70</height>
+        <line_color>
+          <color red="0" green="0" blue="0">
+          </color>
+        </line_color>
+        <background_color>
+          <color name="Background" red="255" green="255" blue="255">
+          </color>
+        </background_color>
+        <rules>
+          <rule name="ColorRule" prop_id="line_color" out_exp="false">
+            <exp bool_exp="pv0==0">
+              <value>
+                <color name="STOP" red="255" green="0" blue="0">
+                </color>
+              </value>
+            </exp>
+            <exp bool_exp="pv0==1">
+              <value>
+                <color name="On" red="0" green="255" blue="0">
+                </color>
+              </value>
+            </exp>
+            <pv_name>${unit}:${node}:DryPumpCT:S</pv_name>
+          </rule>
+        </rules>
+      </widget>
+      <widget type="polyline" version="2.0.0">
+        <name>Polyline_6</name>
+        <x>7</x>
+        <y>4</y>
+        <width>14</width>
+        <height>49</height>
+        <points>
+          <point x="0.0" y="49.0">
+          </point>
+          <point x="14.0" y="0.0">
+          </point>
+        </points>
+        <line_color>
+          <color red="0" green="0" blue="0">
+          </color>
+        </line_color>
+        <rules>
+          <rule name="ColorRule" prop_id="line_color" out_exp="false">
+            <exp bool_exp="pv0==0">
+              <value>
+                <color name="STOP" red="255" green="0" blue="0">
+                </color>
+              </value>
+            </exp>
+            <exp bool_exp="pv0==1">
+              <value>
+                <color name="On" red="0" green="255" blue="0">
+                </color>
+              </value>
+            </exp>
+            <pv_name>${unit}:${node}:DryPumpCT:S</pv_name>
+          </rule>
+        </rules>
+      </widget>
+      <widget type="polyline" version="2.0.0">
+        <name>Polyline_7</name>
+        <x>49</x>
+        <y>4</y>
+        <width>14</width>
+        <height>49</height>
+        <points>
+          <point x="0.0" y="0.0">
+          </point>
+          <point x="14.0" y="49.0">
+          </point>
+        </points>
+        <line_color>
+          <color red="0" green="0" blue="0">
+          </color>
+        </line_color>
+        <rules>
+          <rule name="ColorRule" prop_id="line_color" out_exp="false">
+            <exp bool_exp="pv0==0">
+              <value>
+                <color name="STOP" red="255" green="0" blue="0">
+                </color>
+              </value>
+            </exp>
+            <exp bool_exp="pv0==1">
+              <value>
+                <color name="On" red="0" green="255" blue="0">
+                </color>
+              </value>
+            </exp>
+            <pv_name>${unit}:${node}:DryPumpCT:S</pv_name>
+          </rule>
+        </rules>
+      </widget>
     </widget>
     <widget type="rectangle" version="2.0.0">
       <name>Box_CT_DryPump</name>
@@ -397,7 +523,7 @@ $(actions)</tooltip>
       </point>
     </points>
     <line_color>
-      <color red="0" green="0" blue="0">
+      <color red="0" green="204" blue="0">
       </color>
     </line_color>
   </widget>
@@ -565,22 +691,146 @@ $(actions)</tooltip>
       </point>
     </points>
     <line_color>
-      <color red="0" green="0" blue="0">
+      <color red="0" green="204" blue="0">
       </color>
     </line_color>
   </widget>
-  <widget type="symbol" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>CTST_Isolator</name>
-    <symbols>
-      <symbol>../images/MST.svg</symbol>
-    </symbols>
-    <x>766</x>
+    <x>757</x>
     <y>229</y>
     <width>80</width>
     <height>80</height>
-    <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
+    <style>3</style>
+    <transparent>true</transparent>
+    <widget type="polyline" version="2.0.0">
+      <name>Polyline_10</name>
+      <x>40</x>
+      <y>40</y>
+      <width>40</width>
+      <height>1</height>
+      <points>
+        <point x="40.0" y="0.0">
+        </point>
+        <point x="0.0" y="0.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+            <value>
+              <color name="Attention" red="255" green="160" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>${unit}:${node}:MstCtStLsIn</pv_name>
+          <pv_name>${unit}:${node}:MstCtStLsOut</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="ellipse" version="2.0.0">
+      <name>Ellipse</name>
+      <x>10</x>
+      <y>25</y>
+      <width>30</width>
+      <height>30</height>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <background_color>
+        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+            <value>
+              <color name="Attention" red="255" green="160" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>${unit}:${node}:MstCtStLsIn</pv_name>
+          <pv_name>${unit}:${node}:MstCtStLsOut</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="polygon" version="2.0.0">
+      <name>Polygon_16</name>
+      <x>40</x>
+      <width>40</width>
+      <height>80</height>
+      <points>
+        <point x="0.0" y="0.0">
+        </point>
+        <point x="40.0" y="0.0">
+        </point>
+        <point x="0.0" y="80.0">
+        </point>
+        <point x="40.0" y="80.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <background_color>
+        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="ColorRuleClosed" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+            <value>
+              <color name="Attention" red="255" green="160" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>${unit}:${node}:MstCtStLsIn</pv_name>
+          <pv_name>${unit}:${node}:MstCtStLsOut</pv_name>
+        </rule>
+      </rules>
+    </widget>
   </widget>
   <widget type="polyline" version="2.0.0">
     <name>CTST_Isolator_GateValve_Line</name>
@@ -598,6 +848,30 @@ $(actions)</tooltip>
       <color red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>${unit}:${node}:MstCtStLsIn</pv_name>
+        <pv_name>${unit}:${node}:MstCtStLsOut</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="group" version="3.0.0">
     <name>CTST_GateValve</name>
@@ -688,9 +962,9 @@ $(actions)</tooltip>
     <width>20</width>
     <height>130</height>
     <points>
-      <point x="10.0" y="130.0">
+      <point x="10.0" y="131.0">
       </point>
-      <point x="10.0" y="110.0">
+      <point x="10.0" y="109.99999999999999">
       </point>
       <point x="20.0" y="100.0">
       </point>
@@ -717,26 +991,152 @@ $(actions)</tooltip>
       <color red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>Esther:${node}:HvaCtStGateValve:S</pv_name>
+      </rule>
+    </rules>
   </widget>
-  <widget type="symbol" version="2.0.0">
-    <name>CTST_Turbo</name>
-    <pv_name>${unit}:${node}:DryPumpCT:S</pv_name>
-    <symbols>
-      <symbol>../images/pump_off.svg</symbol>
-      <symbol>../images/pump_on.svg</symbol>
-    </symbols>
-    <x>770</x>
-    <y>559</y>
-    <width>96</width>
-    <height>71</height>
-    <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
+  <widget type="group" version="3.0.0">
+    <name>CTST_TurboPump</name>
+    <x>782</x>
+    <y>560</y>
+    <width>70</width>
+    <height>70</height>
+    <style>3</style>
+    <transparent>true</transparent>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>Esther:${node}:DryPumpST:S</pv_name>
+      </rule>
+    </rules>
+    <widget type="ellipse" version="2.0.0">
+      <name>Ellipse_2</name>
+      <width>70</width>
+      <height>70</height>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <background_color>
+        <color name="Background" red="255" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1">
+            <value>
+              <color name="On" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>Esther:${node}:DummyDryPumpST:S</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="polyline" version="2.0.0">
+      <name>Polyline_4</name>
+      <x>7</x>
+      <y>4</y>
+      <width>14</width>
+      <height>49</height>
+      <points>
+        <point x="0.0" y="49.0">
+        </point>
+        <point x="14.0" y="0.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1">
+            <value>
+              <color name="On" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>Esther:${node}:DummyDryPumpST:S</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="polyline" version="2.0.0">
+      <name>Polyline_5</name>
+      <x>49</x>
+      <y>4</y>
+      <width>14</width>
+      <height>49</height>
+      <points>
+        <point x="14.0" y="49.0">
+        </point>
+        <point x="0.0" y="0.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1">
+            <value>
+              <color name="On" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>Esther:${node}:DummyDryPumpST:S</pv_name>
+        </rule>
+      </rules>
+    </widget>
   </widget>
   <widget type="polyline" version="2.0.0">
     <name>CTST_Turbo_ST_DryPump_Line</name>
     <x>817</x>
-    <y>629</y>
+    <y>630</y>
     <width>140</width>
     <height>90</height>
     <points>
@@ -750,7 +1150,7 @@ $(actions)</tooltip>
       </point>
     </points>
     <line_color>
-      <color red="0" green="0" blue="0">
+      <color name="Text" red="0" green="0" blue="0">
       </color>
     </line_color>
   </widget>
@@ -773,23 +1173,144 @@ $(actions)</tooltip>
       </point>
     </points>
     <line_color>
-      <color red="0" green="0" blue="0">
+      <color red="0" green="204" blue="0">
       </color>
     </line_color>
   </widget>
-  <widget type="symbol" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>STDT_Isolator</name>
-    <symbols>
-      <symbol>../images/MST.svg</symbol>
-    </symbols>
-    <x>926</x>
+    <x>935</x>
     <y>229</y>
     <width>80</width>
     <height>80</height>
-    <rotation>180.0</rotation>
-    <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
+    <style>3</style>
+    <transparent>true</transparent>
+    <widget type="polyline" version="2.0.0">
+      <name>Polyline_11</name>
+      <y>40</y>
+      <width>40</width>
+      <height>1</height>
+      <points>
+        <point x="40.0" y="0.0">
+        </point>
+        <point x="0.0" y="0.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+            <value>
+              <color name="Attention" red="255" green="160" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>${unit}:${node}:MstStDtLsIn</pv_name>
+          <pv_name>${unit}:${node}:MstStDtLsOut</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="polygon" version="2.0.0">
+      <name>Polygon_17</name>
+      <width>40</width>
+      <height>80</height>
+      <points>
+        <point x="0.0" y="0.0">
+        </point>
+        <point x="40.0" y="0.0">
+        </point>
+        <point x="0.0" y="80.0">
+        </point>
+        <point x="40.0" y="80.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <background_color>
+        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+            <value>
+              <color name="Attention" red="255" green="160" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>${unit}:${node}:MstStDtLsIn</pv_name>
+          <pv_name>${unit}:${node}:MstStDtLsOut</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="ellipse" version="2.0.0">
+      <name>Ellipse_5</name>
+      <x>40</x>
+      <y>25</y>
+      <width>30</width>
+      <height>30</height>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <background_color>
+        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+            <value>
+              <color name="OK" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+            <value>
+              <color name="Attention" red="255" green="160" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>${unit}:${node}:MstStDtLsIn</pv_name>
+          <pv_name>${unit}:${node}:MstStDtLsOut</pv_name>
+        </rule>
+      </rules>
+    </widget>
   </widget>
   <widget type="polyline" version="2.0.0">
     <name>STDT_Isolator_GateValve_Line</name>
@@ -807,6 +1328,30 @@ $(actions)</tooltip>
       <color red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==0&amp;&amp;pv1==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==1&amp;&amp;pv1==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==0&amp;&amp;pv1==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>${unit}:${node}:MstStDtLsIn</pv_name>
+        <pv_name>${unit}:${node}:MstStDtLsOut</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="group" version="3.0.0">
     <name>STDT_GateValve</name>
@@ -897,7 +1442,7 @@ $(actions)</tooltip>
     <width>20</width>
     <height>190</height>
     <points>
-      <point x="10.0" y="130.0">
+      <point x="10.0" y="131.0">
       </point>
       <point x="10.0" y="110.00000000000001">
       </point>
@@ -909,13 +1454,13 @@ $(actions)</tooltip>
       </point>
       <point x="0.0" y="70.00000000000001">
       </point>
-      <point x="20.0" y="60.00000000000001">
+      <point x="20.0" y="60.000000000000014">
       </point>
       <point x="0.0" y="50.0">
       </point>
       <point x="20.0" y="40.0">
       </point>
-      <point x="0.0" y="30.000000000000004">
+      <point x="0.0" y="30.000000000000007">
       </point>
       <point x="10.0" y="20.0">
       </point>
@@ -926,26 +1471,152 @@ $(actions)</tooltip>
       <color red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>${unit}:${node}:HvaStDtGateValve:S</pv_name>
+      </rule>
+    </rules>
   </widget>
-  <widget type="symbol" version="2.0.0">
-    <name>STDT_Turbo</name>
-    <pv_name>${unit}:${node}:DryPumpCT:S</pv_name>
-    <symbols>
-      <symbol>../images/pump_off.svg</symbol>
-      <symbol>../images/pump_on.svg</symbol>
-    </symbols>
-    <x>907</x>
-    <y>559</y>
-    <width>96</width>
-    <height>71</height>
-    <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
+  <widget type="group" version="3.0.0">
+    <name>STDT_TurboPump</name>
+    <x>920</x>
+    <y>560</y>
+    <width>70</width>
+    <height>70</height>
+    <style>3</style>
+    <transparent>true</transparent>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>Esther:${node}:DryPumpST:S</pv_name>
+      </rule>
+    </rules>
+    <widget type="ellipse" version="2.0.0">
+      <name>Ellipse_6</name>
+      <width>70</width>
+      <height>70</height>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <background_color>
+        <color name="Background" red="255" green="255" blue="255">
+        </color>
+      </background_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1">
+            <value>
+              <color name="On" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>Esther:${node}:DummyDryPumpST:S</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="polyline" version="2.0.0">
+      <name>Polyline_12</name>
+      <x>7</x>
+      <y>4</y>
+      <width>14</width>
+      <height>49</height>
+      <points>
+        <point x="0.0" y="49.0">
+        </point>
+        <point x="14.0" y="0.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1">
+            <value>
+              <color name="On" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>Esther:${node}:DummyDryPumpST:S</pv_name>
+        </rule>
+      </rules>
+    </widget>
+    <widget type="polyline" version="2.0.0">
+      <name>Polyline_13</name>
+      <x>49</x>
+      <y>4</y>
+      <width>14</width>
+      <height>49</height>
+      <points>
+        <point x="14.0" y="49.0">
+        </point>
+        <point x="0.0" y="0.0">
+        </point>
+      </points>
+      <line_color>
+        <color red="0" green="0" blue="0">
+        </color>
+      </line_color>
+      <rules>
+        <rule name="ColorRule" prop_id="line_color" out_exp="false">
+          <exp bool_exp="pv0==0">
+            <value>
+              <color name="STOP" red="255" green="0" blue="0">
+              </color>
+            </value>
+          </exp>
+          <exp bool_exp="pv0==1">
+            <value>
+              <color name="On" red="0" green="255" blue="0">
+              </color>
+            </value>
+          </exp>
+          <pv_name>Esther:${node}:DummyDryPumpST:S</pv_name>
+        </rule>
+      </rules>
+    </widget>
   </widget>
   <widget type="polyline" version="2.0.0">
     <name>STDT_Turbo_ST_DryPump_Line</name>
-    <x>886</x>
-    <y>629</y>
+    <x>887</x>
+    <y>630</y>
     <width>70</width>
     <height>90</height>
     <points>
@@ -959,9 +1630,26 @@ $(actions)</tooltip>
       </point>
     </points>
     <line_color>
-      <color red="0" green="0" blue="0">
+      <color name="Text" red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>$(pv_name)</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Turbo Fans</name>
@@ -1311,7 +1999,7 @@ $(actions)</tooltip>
       </point>
     </points>
     <line_color>
-      <color red="0" green="0" blue="0">
+      <color red="0" green="204" blue="0">
       </color>
     </line_color>
   </widget>
@@ -1346,6 +2034,23 @@ $(actions)</tooltip>
       </color>
     </line_color>
     <arrows>2</arrows>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>${unit}:${node}:EdaDtValve:S</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="polyline" version="2.0.0">
     <name>DT_PneumaticValve_DT_DryPump_Line</name>
@@ -1369,6 +2074,23 @@ $(actions)</tooltip>
       <color red="0" green="0" blue="0">
       </color>
     </line_color>
+    <rules>
+      <rule name="ColorRule" prop_id="line_color" out_exp="false">
+        <exp bool_exp="pv0==0">
+          <value>
+            <color name="STOP" red="255" green="0" blue="0">
+            </color>
+          </value>
+        </exp>
+        <exp bool_exp="pv0==1">
+          <value>
+            <color name="On" red="0" green="255" blue="0">
+            </color>
+          </value>
+        </exp>
+        <pv_name>${unit}:${node}:EdaDtValve:S</pv_name>
+      </rule>
+    </rules>
   </widget>
   <widget type="group" version="3.0.0">
     <name>DT_DryPump</name>
@@ -1395,20 +2117,112 @@ $(actions)</tooltip>
         </color>
       </border_color>
     </widget>
-    <widget type="symbol" version="2.0.0">
+    <widget type="group" version="3.0.0">
       <name>PID_DT_DryPump</name>
-      <pv_name>${unit}:${node}:DryPumpDT:S</pv_name>
-      <symbols>
-        <symbol>../images/pump_off.svg</symbol>
-        <symbol>../images/pump_on.svg</symbol>
-      </symbols>
-      <x>21</x>
+      <x>34</x>
       <y>10</y>
-      <width>96</width>
-      <height>71</height>
-      <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
+      <width>70</width>
+      <height>70</height>
+      <style>3</style>
+      <transparent>true</transparent>
+      <widget type="ellipse" version="2.0.0">
+        <name>Ellipse_4</name>
+        <width>70</width>
+        <height>70</height>
+        <line_color>
+          <color red="0" green="0" blue="0">
+          </color>
+        </line_color>
+        <background_color>
+          <color name="Background" red="255" green="255" blue="255">
+          </color>
+        </background_color>
+        <rules>
+          <rule name="ColorRule" prop_id="line_color" out_exp="false">
+            <exp bool_exp="pv0==0">
+              <value>
+                <color name="STOP" red="255" green="0" blue="0">
+                </color>
+              </value>
+            </exp>
+            <exp bool_exp="pv0==1">
+              <value>
+                <color name="On" red="0" green="255" blue="0">
+                </color>
+              </value>
+            </exp>
+            <pv_name>${unit}:${node}:DryPumpDT:S</pv_name>
+          </rule>
+        </rules>
+      </widget>
+      <widget type="polyline" version="2.0.0">
+        <name>Polyline_8</name>
+        <x>7</x>
+        <y>4</y>
+        <width>14</width>
+        <height>49</height>
+        <points>
+          <point x="0.0" y="49.0">
+          </point>
+          <point x="14.0" y="0.0">
+          </point>
+        </points>
+        <line_color>
+          <color red="0" green="0" blue="0">
+          </color>
+        </line_color>
+        <rules>
+          <rule name="ColorRule" prop_id="line_color" out_exp="false">
+            <exp bool_exp="pv0==0">
+              <value>
+                <color name="STOP" red="255" green="0" blue="0">
+                </color>
+              </value>
+            </exp>
+            <exp bool_exp="pv0==1">
+              <value>
+                <color name="On" red="0" green="255" blue="0">
+                </color>
+              </value>
+            </exp>
+            <pv_name>${unit}:${node}:DryPumpDT:S</pv_name>
+          </rule>
+        </rules>
+      </widget>
+      <widget type="polyline" version="2.0.0">
+        <name>Polyline_9</name>
+        <x>49</x>
+        <y>4</y>
+        <width>14</width>
+        <height>49</height>
+        <points>
+          <point x="0.0" y="0.0">
+          </point>
+          <point x="14.0" y="49.0">
+          </point>
+        </points>
+        <line_color>
+          <color red="0" green="0" blue="0">
+          </color>
+        </line_color>
+        <rules>
+          <rule name="ColorRule" prop_id="line_color" out_exp="false">
+            <exp bool_exp="pv0==0">
+              <value>
+                <color name="STOP" red="255" green="0" blue="0">
+                </color>
+              </value>
+            </exp>
+            <exp bool_exp="pv0==1">
+              <value>
+                <color name="OK" red="0" green="255" blue="0">
+                </color>
+              </value>
+            </exp>
+            <pv_name>${unit}:${node}:DryPumpDT:S</pv_name>
+          </rule>
+        </rules>
+      </widget>
     </widget>
     <widget type="bool_button" version="2.0.0">
       <name>BB_DT_DryPump</name>
@@ -1479,438 +2293,6 @@ $(actions)</tooltip>
       <x>70</x>
       <y>6</y>
     </widget>
-  </widget>
-  <widget type="symbol" version="2.0.0">
-    <name>CTST_GateValve_old_svg</name>
-    <symbols>
-      <symbol>../images/Gate_valve-vertical.svg</symbol>
-    </symbols>
-    <x>1002</x>
-    <y>911</y>
-    <width>38</width>
-    <height>80</height>
-    <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
-  </widget>
-  <widget type="symbol" version="2.0.0">
-    <name>STDT_GateValve_old_svg</name>
-    <symbols>
-      <symbol>../images/Gate_valve-vertical.svg</symbol>
-    </symbols>
-    <x>1050</x>
-    <y>911</y>
-    <width>38</width>
-    <height>80</height>
-    <tooltip>$(pv_name)
-$(pv_value)
-$(actions)</tooltip>
-  </widget>
-  <widget type="polygon" version="2.0.0">
-    <name>Model_PID_Valve_1</name>
-    <x>540</x>
-    <y>911</y>
-    <width>80</width>
-    <height>40</height>
-    <points>
-      <point x="0.0" y="0.0">
-      </point>
-      <point x="0.0" y="40.0">
-      </point>
-      <point x="80.0" y="0.0">
-      </point>
-      <point x="80.0" y="40.0">
-      </point>
-    </points>
-    <line_color>
-      <color red="0" green="0" blue="0">
-      </color>
-    </line_color>
-    <background_color>
-      <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-      </color>
-    </background_color>
-  </widget>
-  <widget type="polygon" version="2.0.0">
-    <name>Model_PID_Valve_2</name>
-    <x>410</x>
-    <y>911</y>
-    <width>40</width>
-    <height>80</height>
-    <points>
-      <point x="0.0" y="0.0">
-      </point>
-      <point x="40.0" y="0.0">
-      </point>
-      <point x="0.0" y="80.0">
-      </point>
-      <point x="40.0" y="80.0">
-      </point>
-    </points>
-    <line_color>
-      <color red="0" green="0" blue="0">
-      </color>
-    </line_color>
-    <background_color>
-      <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-      </color>
-    </background_color>
-  </widget>
-  <widget type="group" version="3.0.0">
-    <name>Model_PID_Gate_Valve_1</name>
-    <x>480</x>
-    <y>911</y>
-    <width>40</width>
-    <height>80</height>
-    <style>3</style>
-    <transparent>true</transparent>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_15</name>
-      <width>40</width>
-      <height>80</height>
-      <points>
-        <point x="0.0" y="0.0">
-        </point>
-        <point x="40.0" y="0.0">
-        </point>
-        <point x="0.0" y="80.0">
-        </point>
-        <point x="40.0" y="80.0">
-        </point>
-      </points>
-      <line_color>
-        <color red="0" green="0" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polyline" version="2.0.0">
-      <name>Polyline_1</name>
-      <y>40</y>
-      <width>40</width>
-      <height>1</height>
-      <points>
-        <point x="40.0" y="0.0">
-        </point>
-        <point x="0.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color red="0" green="0" blue="0">
-        </color>
-      </line_color>
-    </widget>
-  </widget>
-  <widget type="group" version="3.0.0">
-    <name>Model_PID_3WayValve_1</name>
-    <x>634</x>
-    <y>911</y>
-    <width>80</width>
-    <height>80</height>
-    <style>3</style>
-    <transparent>true</transparent>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_6</name>
-      <x>20</x>
-      <y>40</y>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="20.0" y="0.0">
-        </point>
-        <point x="40.0" y="40.0">
-        </point>
-        <point x="0.0" y="40.0">
-        </point>
-      </points>
-      <line_color>
-        <color red="0" green="0" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_3</name>
-      <y>20</y>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="40.0" y="20.0">
-        </point>
-        <point x="0.0" y="40.0">
-        </point>
-        <point x="0.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color red="0" green="0" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_4</name>
-      <x>20</x>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="20.0" y="40.0">
-        </point>
-        <point x="40.0" y="0.0">
-        </point>
-        <point x="0.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color red="0" green="0" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_5</name>
-      <x>40</x>
-      <y>20</y>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="0.0" y="20.0">
-        </point>
-        <point x="40.0" y="40.0">
-        </point>
-        <point x="40.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color red="0" green="0" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-  </widget>
-  <widget type="group" version="3.0.0">
-    <name>Model_PID_3WayValve_2</name>
-    <x>729</x>
-    <y>911</y>
-    <width>80</width>
-    <height>60</height>
-    <style>3</style>
-    <transparent>true</transparent>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_9</name>
-      <x>20</x>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="20.0" y="40.0">
-        </point>
-        <point x="40.0" y="0.0">
-        </point>
-        <point x="0.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color name="On" red="0" green="255" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_10</name>
-      <y>20</y>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="40.0" y="20.0">
-        </point>
-        <point x="0.0" y="40.0">
-        </point>
-        <point x="0.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color name="On" red="0" green="255" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_11</name>
-      <x>40</x>
-      <y>20</y>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="0.0" y="20.0">
-        </point>
-        <point x="40.0" y="40.0">
-        </point>
-        <point x="40.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color name="STOP" red="255" green="0" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-  </widget>
-  <widget type="group" version="3.0.0">
-    <name>Model_PID_3WayValve_3</name>
-    <x>836</x>
-    <y>911</y>
-    <width>80</width>
-    <height>60</height>
-    <style>3</style>
-    <transparent>true</transparent>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_12</name>
-      <x>20</x>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="20.0" y="40.0">
-        </point>
-        <point x="40.0" y="0.0">
-        </point>
-        <point x="0.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color name="On" red="0" green="255" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_13</name>
-      <y>20</y>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="40.0" y="20.0">
-        </point>
-        <point x="0.0" y="40.0">
-        </point>
-        <point x="0.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color name="STOP" red="255" green="0" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-    <widget type="polygon" version="2.0.0">
-      <name>Polygon_14</name>
-      <x>40</x>
-      <y>20</y>
-      <width>40</width>
-      <height>40</height>
-      <points>
-        <point x="0.0" y="20.0">
-        </point>
-        <point x="40.0" y="40.0">
-        </point>
-        <point x="40.0" y="0.0">
-        </point>
-      </points>
-      <line_color>
-        <color name="On" red="0" green="255" blue="0">
-        </color>
-      </line_color>
-      <background_color>
-        <color name="Transparent" red="255" green="255" blue="255" alpha="0">
-        </color>
-      </background_color>
-    </widget>
-  </widget>
-  <widget type="picture" version="2.0.0">
-    <name>Picture</name>
-    <file>../images/pump_on.svg</file>
-    <x>1230</x>
-    <y>911</y>
-    <width>70</width>
-    <height>70</height>
-  </widget>
-  <widget type="ellipse" version="2.0.0">
-    <name>Ellipse_2</name>
-    <x>1140</x>
-    <y>910</y>
-    <width>70</width>
-    <height>70</height>
-    <line_color>
-      <color red="0" green="0" blue="0">
-      </color>
-    </line_color>
-    <background_color>
-      <color name="Background" red="255" green="255" blue="255">
-      </color>
-    </background_color>
-  </widget>
-  <widget type="polyline" version="2.0.0">
-    <name>Polyline_4</name>
-    <x>1147</x>
-    <y>914</y>
-    <width>14</width>
-    <height>49</height>
-    <points>
-      <point x="0.0" y="49.0">
-      </point>
-      <point x="14.0" y="0.0">
-      </point>
-    </points>
-    <line_color>
-      <color red="0" green="0" blue="0">
-      </color>
-    </line_color>
-  </widget>
-  <widget type="polyline" version="2.0.0">
-    <name>Polyline_5</name>
-    <x>1189</x>
-    <y>914</y>
-    <width>14</width>
-    <height>49</height>
-    <points>
-      <point x="0.0" y="0.0">
-      </point>
-      <point x="14.0" y="49.0">
-      </point>
-    </points>
-    <line_color>
-      <color red="0" green="0" blue="0">
-      </color>
-    </line_color>
   </widget>
   <widget type="led" version="2.0.0">
     <name>LED_TurboFans_1</name>

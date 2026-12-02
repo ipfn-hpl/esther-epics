@@ -57,8 +57,8 @@
     <text>In</text>
     <x>220</x>
     <y>100</y>
-    <width>70</width>
-    <height>15</height>
+    <width>12</width>
+    <height>18</height>
     <font>
       <font family="Quicksand" style="ITALIC" size="14.0">
       </font>
@@ -71,8 +71,8 @@
     <text>Stop</text>
     <x>115</x>
     <y>100</y>
-    <width>70</width>
-    <height>15</height>
+    <width>30</width>
+    <height>18</height>
     <font>
       <font family="Quicksand" style="ITALIC" size="14.0">
       </font>
@@ -85,8 +85,8 @@
     <text>Out</text>
     <x>10</x>
     <y>100</y>
-    <width>70</width>
-    <height>15</height>
+    <width>24</width>
+    <height>18</height>
     <font>
       <font family="Quicksand" style="ITALIC" size="14.0">
       </font>
@@ -97,9 +97,12 @@
   <widget type="textupdate" version="2.0.0">
     <name>Text Update</name>
     <pv_name>${unit}:${node}:MstCtStStatus</pv_name>
-    <x>170</x>
-    <y>3</y>
-    <width>10</width>
+    <x>100</x>
+    <width>109</width>
+    <font>
+      <font family="Quicksand" style="ITALIC" size="14.0">
+      </font>
+    </font>
   </widget>
   <widget type="led" version="2.0.0">
     <name>LED</name>
